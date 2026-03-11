@@ -1,0 +1,21 @@
+customer_id,customer_name,email,phone,city,state,country,signup_date,customer_segment
+C001,John Smith,john.smith@email.com,555-0101,New York,NY,USA,2023-01-10,Premium
+C002,Emily Johnson,emily.j@email.com,555-0102,Los Angeles,CA,USA,2023-02-15,High
+C003,Michael Brown,m.brown@email.com,555-0103,Chicago,IL,USA,2023-03-20,Medium
+C004,Sarah Davis,sarah.d@email.com,555-0104,Houston,TX,USA,2023-04-12,High
+C005,David Wilson,d.wilson@email.com,555-0105,Phoenix,AZ,USA,2023-05-08,Premium
+C006,Jessica Martinez,jessica.m@email.com,555-0106,Philadelphia,PA,USA,2023-06-14,Medium
+C007,James Anderson,james.a@email.com,555-0107,San Antonio,TX,USA,2023-07-22,Low
+C008,Jennifer Taylor,jen.taylor@email.com,555-0108,San Diego,CA,USA,2023-08-05,Medium
+C009,Robert Thomas,r.thomas@email.com,555-0109,Dallas,TX,USA,2023-09-11,High
+C010,Linda Jackson,linda.j@email.com,555-0110,San Jose,CA,USA,2023-10-18,Premium
+C011,William White,w.white@email.com,555-0111,Austin,TX,USA,2023-11-25,Medium
+C012,Mary Harris,mary.h@email.com,555-0112,Jacksonville,FL,USA,2023-02-28,Low
+C013,Christopher Martin,chris.m@email.com,555-0113,Fort Worth,TX,USA,2023-03-15,High
+C014,Patricia Thompson,pat.t@email.com,555-0114,Columbus,OH,USA,2023-04-20,Medium
+C015,Charles Garcia,c.garcia@email.com,555-0115,Charlotte,NC,USA,2023-05-18,Low
+C016,Barbara Martinez,barb.m@email.com,555-0116,Indianapolis,IN,USA,2023-06-22,Medium
+C017,Daniel Robinson,dan.r@email.com,555-0117,Seattle,WA,USA,2023-07-30,High
+C018,Susan Clark,susan.c@email.com,555-0118,Denver,CO,USA,2023-08-14,Premium
+C019,Matthew Rodriguez,matt.r@email.com,555-0119,Boston,MA,USA,2023-09-20,High
+C020,Nancy Lewis,nancy.l@email.com,555-0120,Portland,OR,USA,2023-10-25,Medium

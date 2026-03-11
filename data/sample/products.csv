@@ -1,0 +1,22 @@
+product_id,product_name,category,subcategory,brand,unit_price,cost_price,stock_quantity,supplier
+P101,Wireless Mouse,Electronics,Computer Accessories,TechPro,29.99,15.00,150,SupplierA
+P102,USB Keyboard,Electronics,Computer Accessories,TechPro,49.99,25.00,120,SupplierA
+P103,Notebook Set,Office Supplies,Stationery,WriteWell,15.99,8.00,300,SupplierB
+P104,Desk Lamp,Furniture,Lighting,BrightHome,89.99,45.00,80,SupplierC
+P105,Office Chair,Furniture,Seating,ComfortPlus,199.99,100.00,50,SupplierC
+P106,Pen Pack,Office Supplies,Stationery,WriteWell,24.99,12.00,200,SupplierB
+P107,Monitor Stand,Electronics,Computer Accessories,DeskMate,34.99,18.00,100,SupplierA
+P108,Laptop Bag,Accessories,Bags,CarryAll,149.99,75.00,60,SupplierD
+P109,Webcam HD,Electronics,Computer Accessories,TechPro,79.99,40.00,90,SupplierA
+P110,Desk Organizer,Office Supplies,Organization,DeskMate,44.99,22.00,110,SupplierB
+P111,Wireless Headset,Electronics,Audio,SoundMax,64.99,32.00,85,SupplierE
+P112,Document Scanner,Electronics,Office Equipment,ScanPro,119.99,60.00,40,SupplierE
+P113,Marker Set,Office Supplies,Stationery,WriteWell,39.99,20.00,180,SupplierB
+P114,Portable Speaker,Electronics,Audio,SoundMax,99.99,50.00,70,SupplierE
+P115,Desk Calendar,Office Supplies,Planning,PlannerPro,54.99,27.00,130,SupplierB
+P116,Sticky Notes,Office Supplies,Stationery,WriteWell,19.99,10.00,250,SupplierB
+P117,External SSD Drive,Electronics,Storage,DataVault,74.99,37.00,95,SupplierA
+P118,Book Stand,Furniture,Desk Accessories,DeskMate,59.99,30.00,75,SupplierC
+P119,Ergonomic Mouse Pad,Accessories,Computer Accessories,ComfortPlus,139.99,70.00,55,SupplierD
+P120,Paper Shredder,Electronics,Office Equipment,SecureDoc,89.99,45.00,45,SupplierE
+P121,Filing Cabinet,Furniture,Storage,OfficePro,44.99,22.00,65,SupplierC

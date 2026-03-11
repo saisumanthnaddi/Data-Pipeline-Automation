@@ -1,0 +1,179 @@
+# Data Pipeline Configuration
+# Configure data sources, processing steps, and output settings
+
+pipeline:
+  name: "DataProcessingPipeline"
+  version: "1.0.0"
+  description: "Automated data processing and reporting pipeline"
+
+# Data source configurations
+data_sources:
+  sales:
+    type: "csv"
+    path: "data/raw/sales_data.csv"
+    encoding: "utf-8"
+    date_columns: ["order_date", "ship_date"]
+    
+  customers:
+    type: "csv"
+    path: "data/raw/customers.csv"
+    encoding: "utf-8"
+    
+  products:
+    type: "csv"
+    path: "data/raw/products.csv"
+    encoding: "utf-8"
+    
+  # employees:
+  #   type: "excel"
+  #   path: "data/raw/employees.xlsx"
+  #   sheet_name: "Sheet1"
+  
+  # database_example:
+  #   type: "sql"
+  #   connection_string: "sqlite:///data/raw/database.db"
+  #   query: "SELECT * FROM transactions"
+
+# Data cleaning configuration
+cleaning:
+  remove_duplicates: true
+  handle_missing_values:
+    strategy: "adaptive"  # Options: drop, fill, adaptive
+    fill_numeric: "mean"  # Options: mean, median, mode, zero, forward_fill, back_fill
+    fill_categorical: "mode"  # Options: mode, unknown, forward_fill, back_fill
+  
+  outlier_detection:
+    enabled: true
+    method: "iqr"  # Options: iqr, zscore, isolation_forest
+    threshold: 1.5
+    
+  standardization:
+    lowercase_columns: true
+    strip_whitespace: true
+    date_format: "%Y-%m-%d"
+    
+# Data transformation configuration
+transformation:
+  # Feature engineering
+  create_features:
+    - name: "total_amount"
+      operation: "multiply"
+      columns: ["quantity", "price"]
+      
+    - name: "order_year"
+      operation: "extract_year"
+      column: "order_date"
+      
+    - name: "order_month"
+      operation: "extract_month"
+      column: "order_date"
+      
+    - name: "customer_segment"
+      operation: "categorize"
+      column: "total_purchase"
+      bins: [0, 1000, 5000, 10000, 999999]
+      labels: ["Low", "Medium", "High", "Premium"]
+  
+  # Aggregations
+  aggregations:
+    - group_by: ["customer_id"]
+      metrics:
+        total_orders: "count"
+        total_revenue: "sum"
+        avg_order_value: "mean"
+      columns: ["order_id", "total_amount", "total_amount"]
+      
+    - group_by: ["product_category", "order_year", "order_month"]
+      metrics:
+        monthly_sales: "sum"
+        units_sold: "sum"
+      columns: ["total_amount", "quantity"]
+
+# Data merging configuration
+merging:
+  steps:
+    - left: "sales"
+      right: "customers"
+      on: "customer_id"
+      how: "left"  # Options: left, right, inner, outer
+      
+    - left: "merged_data"
+      right: "products"
+      on: "product_id"
+      how: "left"
+
+# Output configuration
+output:
+  processed_data:
+    enabled: true
+    path: "data/processed/"
+    format: "csv"  # Options: csv, excel, parquet, json
+    
+  reports:
+    enabled: true
+    path: "reports/"
+    formats: ["csv", "excel", "html"]  # Options: csv, excel, html, pdf
+    
+    # Report templates
+    templates:
+      - name: "sales_summary"
+        type: "summary"
+        include_charts: true
+        
+      - name: "customer_analysis"
+        type: "detailed"
+        include_charts: true
+        
+      - name: "product_performance"
+        type: "dashboard"
+        include_charts: true
+
+# Validation rules
+validation:
+  enabled: true
+  rules:
+    - column: "customer_id"
+      type: "not_null"
+      
+    - column: "order_date"
+      type: "date_range"
+      min_date: "2020-01-01"
+      max_date: "2026-12-31"
+      
+    - column: "quantity"
+      type: "numeric_range"
+      min_value: 0
+      max_value: 10000
+      
+    - column: "price"
+      type: "numeric_range"
+      min_value: 0
+      max_value: 1000000
+
+# Logging configuration
+logging:
+  level: "INFO"  # Options: DEBUG, INFO, WARNING, ERROR, CRITICAL
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/pipeline.log"
+  console: true
+  rotate: true
+  max_bytes: 10485760  # 10MB
+  backup_count: 5
+
+# Performance settings
+performance:
+  chunk_size: 10000  # For processing large files in chunks
+  parallel_processing: false
+  n_jobs: 4  # Number of parallel jobs if enabled
+  memory_efficient: false  # Use memory-efficient operations for large datasets
+
+# Notification settings (optional)
+notifications:
+  enabled: false
+  on_success: true
+  on_failure: true
+  email:
+    smtp_server: "smtp.gmail.com"
+    smtp_port: 587
+    sender: "pipeline@example.com"
+    recipients: ["admin@example.com"]

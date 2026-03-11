@@ -1,0 +1,32 @@
+# Include documentation and configuration files
+include README.md
+include LICENSE
+include CHANGELOG.md
+include CONTRIBUTING.md
+include QUICKSTART.md
+include requirements.txt
+include pyproject.toml
+
+# Include config files
+recursive-include config *.yaml *.yml
+
+# Include sample data
+recursive-include data/sample *
+
+# Exclude unnecessary files
+global-exclude __pycache__
+global-exclude *.py[co]
+global-exclude .DS_Store
+global-exclude *.swp
+global-exclude *.swo
+global-exclude *~
+
+# Exclude test and development files
+exclude .gitignore
+exclude .pylintrc
+exclude .flake8
+prune tests
+prune logs
+prune reports
+prune data/raw
+prune data/processed

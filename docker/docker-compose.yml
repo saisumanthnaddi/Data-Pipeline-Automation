@@ -1,0 +1,81 @@
+version: '3.8'
+
+services:
+  pipeline:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+      target: production
+    container_name: data-pipeline
+    volumes:
+      - ../data:/app/data
+      - ../logs:/app/logs
+      - ../reports:/app/reports
+      - ../config:/app/config
+    environment:
+      - PIPELINE_ENV=production
+      - LOG_LEVEL=INFO
+    restart: unless-stopped
+    networks:
+      - pipeline-network
+
+  pipeline-dev:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+      target: development
+    container_name: data-pipeline-dev
+    volumes:
+      - ../src:/app/src
+      - ../tests:/app/tests
+      - ../data:/app/data
+      - ../logs:/app/logs
+      - ../reports:/app/reports
+      - ../config:/app/config
+    environment:
+      - PIPELINE_ENV=development
+      - LOG_LEVEL=DEBUG
+    command: bash
+    stdin_open: true
+    tty: true
+    networks:
+      - pipeline-network
+
+  # Optional: PostgreSQL database for data storage
+  postgres:
+    image: postgres:15-alpine
+    container_name: pipeline-postgres
+    environment:
+      - POSTGRES_USER=pipeline
+      - POSTGRES_PASSWORD=pipeline123
+      - POSTGRES_DB=pipeline_db
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    networks:
+      - pipeline-network
+
+  # Optional: MySQL database
+  mysql:
+    image: mysql:8.0
+    container_name: pipeline-mysql
+    environment:
+      - MYSQL_ROOT_PASSWORD=root123
+      - MYSQL_DATABASE=pipeline_db
+      - MYSQL_USER=pipeline
+      - MYSQL_PASSWORD=pipeline123
+    volumes:
+      - mysql-data:/var/lib/mysql
+    ports:
+      - "3306:3306"
+    networks:
+      - pipeline-network
+
+networks:
+  pipeline-network:
+    driver: bridge
+
+volumes:
+  postgres-data:
+  mysql-data:
